@@ -28,12 +28,12 @@ class Pesanan(Base):
     __tablename__ = "pesanan"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(
-        Integer, ForeignKey("users.id")
-    )  # Menghubungkan pesanan dengan siapa yang memesan
-    file_path = Column(String(255))  # Menyimpan lokasi file dokumen/PDF yang di-upload
-    status = Column(
-        String(50), default="menunggu"
-    )  # Status: menunggu, diproses, selesai
+    user_id = Column(Integer, ForeignKey("users.id"))
+    layanan_id = Column(
+        Integer, ForeignKey("layanan.id")
+    )  # Menghubungkan ke tabel layanan
+    jumlah_halaman = Column(Integer)  # Jumlah halaman yang diprint
+    file_path = Column(String(255))
+    status = Column(String(50), default="menunggu")
     total_harga = Column(Float, default=0.0)
     tanggal = Column(DateTime, default=datetime.datetime.utcnow)
